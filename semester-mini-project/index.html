@@ -1,0 +1,326 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Attendra CS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- google-fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<!-- custom-css -->
+<link rel="stylesheet" href="assets/css/style.css">
+
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2a1d06" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><g class="tassel"><path d="M22 9v6"/><circle cx="22" cy="16.5" r="1" fill="#2a1d06"/></g></svg></div><div><b>Attendra</b><span>Computer Science</span></div></div>
+    <nav class="nav" aria-label="Main">
+      <div class="navlbl">Faculty</div>
+      <button data-go="overview" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span class="t">Overview</span></button>
+      <button data-go="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="t">Mark attendance</span></button>
+      <button data-go="reports"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="t">Course reports</span></button>
+      <div class="navlbl" style="padding-top:18px">Students</div>
+      <button data-go="student"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span class="t">Student portal</span></button>
+    </nav>
+    <div class="who">
+      <div class="term"><b>Fall 2026 · Week <span id="wk">13</span> of 16</b><div class="weekbar"><i id="wkbar"></i></div></div>
+      <div class="row"><div class="pfp">YA</div><div><b> prof: Yasir Arafat</b><span>Program coordinator</span></div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="head">
+      <div><h1 id="title">Overview</h1><p id="lede"></p></div>
+      <div class="tools"><span class="chip-date" id="today"></span>
+        <button class="ibtn" id="themeBtn" aria-label="Switch light or dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+    </div>
+
+    <!-- Overview -->
+    <section class="page on" id="p-overview"><div class="stack">
+      <div class="kpis" id="kpis"></div>
+      <div class="card pad"><div class="ch"><div><h2 id="schedTitle">Today's lectures</h2><p class="muted" id="schedSub"></p></div></div><div class="sched" id="sched"></div></div>
+      <div class="cols c21">
+        <div class="card pad fill"><div class="ch"><div><h2>Weekly attendance</h2><p class="muted">Class average. Dashed line is the 75% minimum.</p></div></div><div class="chart" id="trend"></div></div>
+        <div class="card pad"><div class="ch"><div><h2>Courses ranked by attendance</h2><p class="muted">Class average per course.</p></div></div><div class="rank" id="rank"></div></div>
+      </div>
+      <div class="card pad"><div class="ch"><div><h2>Students who need a conversation</h2><p class="muted">Below 75% overall or in any course. Select one to open their portal.</p></div></div><div class="risk" id="risk"></div></div>
+    </div></section>
+
+    <!-- Mark -->
+    <section class="page" id="p-mark"><div class="stack">
+      <div class="card pad">
+        <div class="controls">
+          <div><label class="f" for="mSub">Course</label><select id="mSub"></select></div>
+          <div><label class="f" for="mDate">Date</label><input type="date" id="mDate"></div>
+          <div><label class="f" for="mFind">Find student</label><input type="search" id="mFind" placeholder="Name or roll number"></div>
+        </div>
+        <div class="lechead" id="lecHead"></div>
+        <div class="bulk"><span class="lbl">Set everyone to</span>
+          <button class="btn" data-bulk="P">Present</button><button class="btn" data-bulk="A">Absent</button><button class="btn" data-bulk="L">Late</button><button class="btn" data-bulk="E">Excused</button>
+          <div class="counts"><span class="unsaved" id="unsaved">Unsaved changes</span><span class="cnt s-P">Present <b id="cP">0</b></span><span class="cnt s-A">Absent <b id="cA">0</b></span><span class="cnt s-L">Late <b id="cL">0</b></span><span class="cnt s-E">Excused <b id="cE">0</b></span></div></div>
+      </div>
+      <div class="card rollcard" style="overflow:hidden">
+        <div class="ch" style="padding:20px 24px 0;margin-bottom:12px"><div><h2>Class roll</h2><p class="muted">The percentage beside each name is their attendance in this course before today.</p></div><button class="btn gold" id="save">Save attendance</button></div>
+        <div class="rows" id="rows"></div>
+      </div>
+    </div></section>
+
+    <!-- Reports -->
+    <section class="page" id="p-reports"><div class="stack">
+      <div class="card pad">
+        <div class="rsel"><label class="f" for="rSub">Course</label><select id="rSub"></select></div>
+        <div class="facts" id="facts"></div>
+      </div>
+      <div class="card pad" id="summary"></div>
+      <div class="card" style="overflow:hidden">
+        <div class="ch" style="padding:20px 24px 0;margin-bottom:12px"><div><h2>Student breakdown</h2><p class="muted">Lowest attendance first. The dots show the last six lectures, oldest to newest.</p></div></div>
+        <div class="tw"><table><thead><tr><th>Student</th><th class="c">P</th><th class="c">L</th><th class="c">A</th><th class="c">E</th><th class="c">Held</th><th>Recent</th><th class="r">Attendance</th><th>Status</th><th class="r">To reach 75%</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      </div>
+    </div></section>
+
+    <!-- Student -->
+    <section class="page" id="p-student"><div class="stack">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><label class="f" for="sSel" style="margin:0">Viewing as</label><select id="sSel" style="width:auto;min-width:260px;max-width:100%"></select></div>
+      <div id="alert"></div>
+      <div class="card pad"><div class="hero" id="hero"></div></div>
+      <div class="cols c11">
+        <div class="card pad"><div class="ch"><div><h2>Last ten weeks</h2><p class="muted">One square per weekday. Darker means more of that day's lectures attended.</p></div></div>
+          <div class="hmw"><div class="hmf"><div class="hmd"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="hm" id="hm"></div></div></div>
+          <div class="hml"><span>Less</span><i style="background:var(--hm-0)"></i><i style="background:var(--hm-1)"></i><i style="background:var(--hm-2)"></i><i style="background:var(--hm-3)"></i><i style="background:var(--hm-4)"></i><span>More</span><i style="background:var(--bad);opacity:.85;margin-left:12px"></i><span>Missed every lecture</span></div></div>
+        <div class="card pad"><div class="ch"><div><h2>This week</h2><p class="muted">Your timetable, Monday to Friday.</p></div></div><div class="week" id="week"></div></div>
+      </div>
+      <div><div class="ch"><div><h2>Course by course</h2><p class="muted">Each course shows how many lectures you can still miss, or how many you must attend in a row.</p></div></div><div class="cgrid" id="cgrid"></div></div>
+    </div></section>
+
+    <div class="note"><span>Healthy 85% and above</span><span>Borderline 75 to 85%</span><span>At risk below 75%</span><span>Present and excused count as 1, late as 0.5, absent as 0.</span><span>Sample class data for demonstration.</span></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const D = (s) => s; // marker for data blocks
+const SUBJECTS = [
+  { id:'DSA', code:'CS-201', name:'Data Structures & Algorithms', who:'Sir: Fazal Hayat',   days:[1,3], time:'09:00', end:'10:30', room:'Block B · 204', cr:4, topics:['Complexity & Big-O','Arrays & Linked Lists','Stacks & Queues','Recursion & Backtracking','Merge Sort & Quick Sort','Heaps & Priority Queues','Hash Tables','Binary Search Trees','AVL & Red-Black Trees','Graph Representations','BFS & DFS','Shortest Paths: Dijkstra','Minimum Spanning Trees','Dynamic Programming'] },
+  { id:'OS',  code:'CS-305', name:'Operating Systems',           who:'Sir: Junaid',    days:[1,4], time:'11:00', end:'12:30', room:'Block B · 110', cr:3, topics:['OS Structures & System Calls','Processes & Threads','CPU Scheduling','Synchronization & Semaphores','Deadlocks','Memory Management','Paging & Segmentation','Virtual Memory','Page Replacement','File Systems','Disk Scheduling','I/O Systems','Protection & Security','Virtualization & Containers'] },
+  { id:'DBS', code:'CS-310', name:'Database Systems',            who:'Sir: Shah Faisal',   days:[2,4], time:'09:00', end:'10:30', room:'Lab 3',         cr:4, topics:['Relational Model & ER Design','SQL Fundamentals','Joins & Subqueries','Normalization','Functional Dependencies','Indexing & B+ Trees','Query Processing','Query Optimization','Transactions & ACID','Concurrency Control','Recovery & Logging','NoSQL Systems','Distributed Databases','Data Warehousing'] },
+  { id:'CN',  code:'CS-322', name:'Computer Networks',           who:'Sir: Muhammad Nawaz',   days:[2,5], time:'11:00', end:'12:30', room:'Block A · 305', cr:3, topics:['Layered Models: OSI & TCP/IP','Physical & Data Link Layer','Ethernet & Switching','IP Addressing & Subnetting','Routing Algorithms','Transport Layer: TCP','Congestion Control','UDP & Socket Programming','DNS & HTTP','Email & Content Delivery','Network Security Basics','TLS & Cryptography','Wireless & Mobile Networks','Software-Defined Networking'] },
+  { id:'SE',  code:'CS-340', name:'Software Engineering',        who:'Sir: Atiq Ahmed',   days:[3,5], time:'13:00', end:'14:30', room:'Block B · 204', cr:3, topics:['SDLC & Process Models','Agile & Scrum','Requirements Engineering','UML & Design Modeling','Design Patterns I','Design Patterns II','Software Architecture','Git Workflows','Testing Strategies','Unit & Integration Testing','CI/CD Pipelines','Code Review & Refactoring','Project Estimation','DevOps & Maintenance'] },
+  { id:'ML',  code:'CS-401', name:'Machine Learning',            who:'Sir: Younas Ali',    days:[1,4], time:'14:30', end:'16:00', room:'Lab 1',         cr:4, topics:['Machine Learning Fundamentals','Linear Regression','Logistic Regression','Model Evaluation','Regularization','Decision Trees','Random Forests & Boosting','Support Vector Machines','Clustering: k-Means','Dimensionality Reduction: PCA','Neural Networks','Backpropagation','Convolutional Networks','Deployment & Ethics'] },
+];
+const NAMES = [['Kainat Khan',.94],['Laiba Sahib-zada',.97],['Lamma Ali',.89],['Iqra Amjad',.68],['Laiba Younas',.6],['Maryam Siddiqui',.83],['Usman Tariq',.98],['Zaiby',.8],['Atmam',.64],['Maimoona',.91],['Alvender',.86],['Jasvender',.96]];
+const STUDENTS = NAMES.map((n,i) => ({ id:'S'+(i+1), roll:'CS-23-'+String(i+1).padStart(3,'0'), name:n[0], rel:n[1], ini:n[0].split(' ').map(w=>w[0]).join('') }));
+const ORDER = ['P','A','L','E'], LABEL = {P:'Present',A:'Absent',L:'Late',E:'Excused'};
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const NOW = new Date(), TODAY = ymd(NOW);
+const subOf = id => SUBJECTS.find(s => s.id === id);
+
+function rng(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seed(){
+  const r = rng(77), map = {}; STUDENTS.forEach(s => map[s.id] = {});
+  const mon = new Date(NOW); mon.setDate(NOW.getDate() - ((NOW.getDay()+6)%7)); mon.setHours(0,0,0,0);
+  for (let w = 12; w >= 0; w--) for (let d = 1; d <= 5; d++){
+    const dt = new Date(mon); dt.setDate(mon.getDate() - w*7 + (d-1));
+    if (ymd(dt) >= TODAY) continue;
+    SUBJECTS.forEach(sub => {
+      if (!sub.days.includes(d) || r() < .04) return;
+      const wkEffect = (w < 3 ? -.03 : 0); // mild late-semester dip
+      STUDENTS.forEach(s => {
+        const x = r(), p = Math.max(.35, s.rel + wkEffect); let st = 'A';
+        if (x < p) st = 'P'; else if (x < p + .07) st = 'L'; else if (x < p + .10) st = 'E';
+        (map[s.id][sub.id] = map[s.id][sub.id] || {})[ymd(dt)] = st;
+      });
+    });
+  }
+  return map;
+}
+const KEY = 'attendra-cs-v2'; let records;
+try { records = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!records) records = seed();
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(records)); } catch(e) {} };
+
+/* stats */
+const tierOf = p => p >= 85 ? 't-good' : p >= 75 ? 't-ok' : 't-bad';
+const tierName = t => t === 't-good' ? 'Healthy' : t === 't-ok' ? 'Borderline' : 'At risk';
+const tally = d => { const c = {P:0,A:0,L:0,E:0}; Object.values(d||{}).forEach(v => c[v]++); return c; };
+const calc = c => { const total = c.P+c.A+c.L+c.E, earned = c.P+c.E+c.L*.5, pct = total ? earned/total*100 : 0; return { total, earned, pct, tier: tierOf(pct) }; };
+const need = (t,e) => Math.max(0, Math.ceil((0.75*t - e)/0.25));
+const canMiss = (t,e) => Math.max(0, Math.floor(e/0.75 - t));
+const subStats = sid => SUBJECTS.map(sub => { const c = tally((records[sid]||{})[sub.id]); return { ...sub, c, ...calc(c) }; });
+function overall(sid){ const c = {P:0,A:0,L:0,E:0}; SUBJECTS.forEach(sub => { const t = tally((records[sid]||{})[sub.id]); ORDER.forEach(k => c[k]+=t[k]); }); return { c, ...calc(c) }; }
+function courseDates(subId){ const set = new Set(); STUDENTS.forEach(s => Object.keys(((records[s.id]||{})[subId])||{}).forEach(d => set.add(d))); return [...set].sort(); }
+function lectureNo(subId, date){ return courseDates(subId).filter(d => d < date).length + 1; }
+function lastDots(sid, subId, n=6){ const d = ((records[sid]||{})[subId])||{}; const ks = Object.keys(d).sort().slice(-n);
+  return '<span class="dots">' + ks.map(k => `<i class="s-${d[k]}" title="${k} · ${LABEL[d[k]]}"></i>`).join('') + '</span>'; }
+const ds = (s) => new Date(s+'T00:00:00');
+const longDate = d => d.toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'long' });
+
+/* ---------- Overview ---------- */
+function weeklyAvg(){
+  const mon = new Date(NOW); mon.setDate(NOW.getDate() - ((NOW.getDay()+6)%7)); mon.setHours(0,0,0,0);
+  const out = [];
+  for (let w = 12; w >= 0; w--){
+    const a = new Date(mon); a.setDate(mon.getDate() - w*7); const b = new Date(a); b.setDate(a.getDate()+6);
+    const ka = ymd(a), kb = ymd(b); let earned = 0, total = 0;
+    STUDENTS.forEach(s => SUBJECTS.forEach(sub => { const d = ((records[s.id]||{})[sub.id])||{}; for (const k in d){ if (k >= ka && k <= kb){ total++; earned += d[k]==='P'||d[k]==='E' ? 1 : d[k]==='L' ? .5 : 0; } } }));
+    if (total) out.push({ w: 13 - w, pct: earned/total*100 });
+  }
+  return out;
+}
+function trendSvg(data){
+  const W = Math.max(300, $('trend').clientWidth || 600), H = Math.max(200, $('trend').clientHeight || 200), L = 44, R = 14, T = 12, B = 22, lo = 60, hi = 100;
+  const x = i => L + (W-L-R) * (data.length === 1 ? .5 : i/(data.length-1)), y = v => T + (H-T-B) * (1 - (Math.min(hi,Math.max(lo,v))-lo)/(hi-lo));
+  let g = ''; [60,80,100].forEach(v => g += `<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
+  g += `<line class="l75" x1="${L}" x2="${W-R}" y1="${y(75)}" y2="${y(75)}"/>`;
+  const pts = data.map((d,i) => [x(i), y(d.pct)]);
+  const line = pts.map((p,i) => (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area = line + ` L${pts[pts.length-1][0].toFixed(1)} ${H-B} L${pts[0][0].toFixed(1)} ${H-B} Z`;
+  const last = data[data.length-1], lp = pts[pts.length-1];
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly attendance trend">
+    <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--jade)" stop-opacity=".22"/><stop offset="1" stop-color="var(--jade)" stop-opacity="0"/></linearGradient></defs>
+    ${g}<path d="${area}" fill="url(#ag)"/><path class="ln" pathLength="1" d="${line}"/>
+    ${pts.map((p,i)=>`<circle class="pt${i===pts.length-1?' last':''}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===pts.length-1?5:3.5}"/>`).join('')}
+    ${data.map((d,i)=> (i%2===data.length%2 || i===data.length-1) ? `<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle">W${d.w}</text>` : '').join('')}
+    <text class="lbl" x="${Math.min(lp[0], W-R-4)}" y="${lp[1]-12}" text-anchor="end">${last.pct.toFixed(1)}%</text></svg>`;
+}
+function nextLectureDay(){ for (let i = 0; i < 7; i++){ const d = new Date(NOW); d.setDate(NOW.getDate()+i); const list = SUBJECTS.filter(s => s.days.includes(d.getDay())); if (list.length) return { d, list, i }; } }
+function renderOverview(){
+  const all = STUDENTS.map(s => ({ s, ov: overall(s.id), subs: subStats(s.id) }));
+  const classAvg = all.reduce((t,a) => t + a.ov.pct, 0)/all.length;
+  const wk = weeklyAvg(), delta = wk.length > 1 ? wk[wk.length-1].pct - wk[wk.length-2].pct : 0;
+  const held = SUBJECTS.reduce((t,s) => t + courseDates(s.id).length, 0);
+  const risk = all.filter(a => a.ov.tier === 't-bad').length, watch = all.filter(a => a.subs.some(x => x.tier==='t-bad')).length;
+  const nl = nextLectureDay(), isToday = nl.i === 0;
+  const marked = nl.list.filter(s => isToday && STUDENTS.some(st => ((records[st.id]||{})[s.id]||{})[TODAY])).length;
+  $('kpis').innerHTML = `
+    <div class="card kpi"><div class="k">Class attendance</div><div class="v num"><span data-n="${classAvg.toFixed(1)}" data-d="1">${classAvg.toFixed(1)}</span><small>%</small></div><div class="d"><span class="${delta>=0?'up':'down'}">${delta>=0?'▲':'▼'} ${Math.abs(delta).toFixed(1)} pts</span> vs previous week</div></div>
+    <div class="card kpi"><div class="k">Lectures held</div><div class="v num"><span data-n="${held}" data-d="0">${held}</span></div><div class="d">across ${SUBJECTS.length} courses this semester</div></div>
+    <div class="card kpi"><div class="k">Students below 75%</div><div class="v num tc t-bad"><span data-n="${risk}" data-d="0">${risk}</span><small> of ${STUDENTS.length}</small></div><div class="d">${watch} below 75% in at least one course</div></div>
+    <div class="card kpi"><div class="k">${isToday ? "Today's marking" : 'Next lectures'}</div><div class="v num">${isToday ? marked : nl.list.length}<small> ${isToday ? 'of '+nl.list.length+' marked' : DAYS[nl.d.getDay()]}</small></div><div class="d">${isToday ? (marked === nl.list.length ? 'All lectures recorded' : (nl.list.length-marked)+' still to record') : 'No lectures today'}</div></div>`;
+  $('trend').innerHTML = trendSvg(wk);
+  $('schedTitle').textContent = isToday ? "Today's lectures" : 'Next lectures';
+  $('schedSub').textContent = longDate(nl.d);
+  $('sched').style.setProperty('--n', Math.min(3, nl.list.length)); $('sched').innerHTML = nl.list.sort((a,b) => a.time.localeCompare(b.time)).map(s => {
+    const done = isToday && STUDENTS.some(st => ((records[st.id]||{})[s.id]||{})[TODAY]);
+    const no = lectureNo(s.id, ymd(nl.d)), ti = Math.min(s.topics.length-1, Math.floor((no-1)/2));
+    return `<div class="lec"><div class="time"><b>${s.time}</b><span>${s.end}</span></div><div><div class="n">${esc(s.name)}</div><div class="m">${s.code} · ${s.room} · Lecture ${no}: ${esc(s.topics[ti])}</div></div>
+      ${isToday ? (done ? '<span class="pill s-P">Recorded</span>' : `<button class="btn pri" data-mark="${s.id}">Mark now</button>`) : '<span class="pill s-E">Upcoming</span>'}</div>`; }).join('');
+  const cs = SUBJECTS.map(sub => { const arr = STUDENTS.map(st => calc(tally((records[st.id]||{})[sub.id]))); const avg = arr.reduce((t,a)=>t+a.pct,0)/arr.length; return { sub, avg, risk: arr.filter(a=>a.tier==='t-bad').length }; }).sort((a,b) => b.avg - a.avg);
+  $('rank').innerHTML = cs.map(c => `<div class="r ${tierOf(c.avg)}"><div class="top"><b>${esc(c.sub.name)} <span class="muted" style="font-family:var(--sans);font-size:12px;font-weight:500">${c.sub.code} · ${c.risk} at risk</span></b><span class="tc num">${c.avg.toFixed(1)}%</span></div><div class="bar"><i style="width:${c.avg}%"></i><span class="m75"></span></div></div>`).join('');
+  const atr = all.filter(a => a.ov.tier==='t-bad' || a.subs.some(x=>x.tier==='t-bad')).sort((a,b) => a.ov.pct - b.ov.pct).slice(0,4);
+  $('risk').innerHTML = atr.map(a => { const w = a.subs.slice().sort((x,y)=>x.pct-y.pct)[0];
+    return `<button class="rk ${a.ov.tier}" data-student="${a.s.id}"><div class="av">${a.s.ini}</div><div class="grow"><b>${esc(a.s.name)}</b><span>${a.s.roll} · lowest in ${w.code} (${w.pct.toFixed(0)}%)</span></div><div class="p tc num">${a.ov.pct.toFixed(0)}%</div></button>`; }).join('') || '<p class="muted">Everyone is above 75%.</p>';
+}
+
+/* ---------- Mark ---------- */
+let draft = {}, dirty = false;
+const setDirty = v => { dirty = v; $('unsaved').classList.toggle('on', v); };
+function loadDraft(){ const sub = $('mSub').value, date = $('mDate').value; draft = {}; STUDENTS.forEach(s => draft[s.id] = (((records[s.id]||{})[sub]||{})[date]) || 'P'); setDirty(false); }
+function renderMark(){
+  const sub = subOf($('mSub').value), date = $('mDate').value, no = lectureNo(sub.id, date), ti = Math.min(sub.topics.length-1, Math.floor((no-1)/2));
+  const sched = sub.days.includes(ds(date).getDay());
+  $('lecHead').innerHTML = `<small>${sub.code} · LECTURE ${no} · PART ${(no-1)%2+1} OF 2</small><b>${esc(sub.topics[ti])}</b><span>${esc(sub.name)} · ${esc(sub.who)} · ${sub.room} · ${sched ? sub.time+' to '+sub.end : 'Not on the regular timetable for this day'}</span>`;
+  const q = $('mFind').value.trim().toLowerCase();
+  const list = STUDENTS.filter(s => !q || s.name.toLowerCase().includes(q) || s.roll.toLowerCase().includes(q));
+  $('rows').innerHTML = list.length ? list.map(s => {
+    const base = calc(tally((records[s.id]||{})[sub.id]));
+    const prior = (()=>{ const d = {...(((records[s.id]||{})[sub.id])||{})}; delete d[date]; return calc(tally(d)); })();
+    return `<div class="mrow"><div class="id"><div class="av">${s.ini}</div><div><b>${esc(s.name)}</b><span>${s.roll} · <span class="tc ${prior.tier}" style="font-weight:700">${prior.total ? prior.pct.toFixed(0)+'%' : 'new'}</span> so far</span></div></div>
+    <div class="opts" role="group" aria-label="Status for ${esc(s.name)}">${ORDER.map(k => `<button class="s-${k}" data-s="${s.id}" data-k="${k}" aria-pressed="${draft[s.id]===k}"><span class="s">${k}</span><span class="f">${LABEL[k]}</span></button>`).join('')}</div></div>`; }).join('')
+    : '<p class="muted" style="padding:28px 24px">No student matches that search. Clear it to see the whole class.</p>';
+  const c = {P:0,A:0,L:0,E:0}; STUDENTS.forEach(s => c[draft[s.id]]++); ORDER.forEach(k => $('c'+k).textContent = c[k]);
+}
+$('rows').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; draft[b.dataset.s] = b.dataset.k; setDirty(true); renderMark(); });
+document.querySelectorAll('[data-bulk]').forEach(b => b.addEventListener('click', () => { STUDENTS.forEach(s => draft[s.id] = b.dataset.bulk); setDirty(true); renderMark(); }));
+['mSub','mDate'].forEach(id => $(id).addEventListener('change', () => { loadDraft(); renderMark(); }));
+$('mFind').addEventListener('input', renderMark);
+$('save').addEventListener('click', () => {
+  const sub = $('mSub').value, date = $('mDate').value; if (!date) return toast('Choose a date first');
+  STUDENTS.forEach(s => { records[s.id] = records[s.id] || {}; records[s.id][sub] = records[s.id][sub] || {}; records[s.id][sub][date] = draft[s.id]; });
+  persist(); setDirty(false); renderMark(); toast('Attendance saved for ' + STUDENTS.length + ' students');
+});
+
+/* ---------- Reports ---------- */
+function renderReports(){
+  const sub = subOf($('rSub').value), dates = courseDates(sub.id);
+  const rows = STUDENTS.map(s => { const c = tally((records[s.id]||{})[sub.id]); return { ...s, c, ...calc(c) }; }).sort((a,b) => a.pct - b.pct);
+  const n = rows.length, g = rows.filter(r=>r.tier==='t-good').length, o = rows.filter(r=>r.tier==='t-ok').length, b = rows.filter(r=>r.tier==='t-bad').length;
+  const avg = rows.reduce((t,r)=>t+r.pct,0)/n, at = tierOf(avg);
+  $('facts').innerHTML = `<span>Instructor <b>${esc(sub.who)}</b></span><span>Meets <b>${sub.days.map(d=>DAYS[d].slice(0,3)).join(' and ')}, ${sub.time} to ${sub.end}</b></span><span>Room <b>${sub.room}</b></span><span>Credit hours <b>${sub.cr}</b></span><span>Lectures held <b>${dates.length} of 28</b></span>`;
+  $('summary').innerHTML = `<div class="sumgrid"><div><div class="muted" style="font-weight:600">Class average · ${esc(sub.name)}</div><div class="serif tc num ${at}" style="font-size:48px;line-height:1.1;letter-spacing:-.02em"><span data-n="${avg.toFixed(1)}" data-d="1">${avg.toFixed(1)}</span>%</div><span class="pill ${at}" style="margin-top:8px">${tierName(at)}</span></div><div><div class="muted" style="font-weight:600">Where the class stands · ${n} students</div>
+    <div class="dist">${g ? `<i class="t-good" style="flex:${g}"></i>` : ''}${o ? `<i class="t-ok" style="flex:${o}"></i>` : ''}${b ? `<i class="t-bad" style="flex:${b}"></i>` : ''}</div>
+    <div class="legend"><span class="t-good">${g} healthy</span><span class="t-ok">${o} borderline</span><span class="t-bad">${b} at risk</span></div></div></div>`;
+  $('tbody').innerHTML = rows.map(r => `<tr class="${r.tier}"><td><div style="display:flex;gap:12px;align-items:center"><div class="av">${r.ini}</div><div><b>${esc(r.name)}</b><div class="muted" style="font-size:12px">${r.roll}</div></div></div></td>
+    <td class="c num">${r.c.P}</td><td class="c num">${r.c.L}</td><td class="c num">${r.c.A}</td><td class="c num">${r.c.E}</td><td class="c num muted">${r.total}</td><td>${lastDots(r.id, sub.id)}</td>
+    <td class="r num tc serif" style="font-size:18px">${r.pct.toFixed(1)}%</td><td><span class="pill">${tierName(r.tier)}</span></td><td class="r muted">${r.pct>=75 ? 'On track' : need(r.total,r.earned)+' in a row'}</td></tr>`).join('');
+}
+$('rSub').addEventListener('change', () => { renderReports(); animateNums($('p-reports')); });
+
+/* ---------- Student ---------- */
+let cur = 'S5';
+function renderStudent(){
+  const st = STUDENTS.find(s => s.id === cur), ov = overall(cur), subs = subStats(cur), below = subs.filter(s => s.tier === 't-bad');
+  $('sSel').value = cur;
+  $('alert').innerHTML = (ov.tier === 't-bad' || below.length) ? `<div class="alert" role="alert"><h2>${ov.tier==='t-bad' ? 'Overall attendance is below 75%' : 'Some courses are below 75%'}</h2>
+    <p>${ov.tier==='t-bad' ? `${esc(st.name.split(' ')[0])} is at <b>${ov.pct.toFixed(1)}%</b> overall, ${(75-ov.pct).toFixed(1)} points short of the exam eligibility minimum. ` : ''}${below.length ? 'Attending every lecture in these courses is the way back:' : ''}</p>
+    <div class="chips">${below.map(s => `<span>${s.code} · ${s.pct.toFixed(0)}% · ${need(s.total,s.earned)} in a row</span>`).join('')}</div></div>` : '';
+  const col = ov.tier==='t-good' ? 'var(--good)' : ov.tier==='t-ok' ? 'var(--warn)' : 'var(--bad)';
+  const R = 86, C = 2*Math.PI*R, off = C*(1 - Math.min(100,ov.pct)/100);
+  $('hero').innerHTML = `<div class="ring ${ov.tier}"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="14"/><circle cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" class="arc" style="--full:${C}"/></svg><div class="mid"><div class="pc tc num"><span data-n="${ov.pct.toFixed(1)}" data-d="1">${ov.pct.toFixed(1)}</span>%</div><div class="lb">${ov.total} lectures</div></div></div>
+    <div><div class="prof"><div class="av">${st.ini}</div><div><h2>${esc(st.name)}</h2><div class="muted">${st.roll} · BS Computer Science · Semester 5 · Section A</div></div><span class="pill ${ov.tier}" style="margin-left:auto">${tierName(ov.tier)}</span></div>
+    <div class="bd">${ORDER.map(k => `<div class="s-${k}"><div class="k">${LABEL[k]}</div><div class="v num">${ov.c[k]}</div></div>`).join('')}</div></div>`;
+  // heatmap
+  const mon = new Date(NOW); mon.setDate(NOW.getDate() - ((NOW.getDay()+6)%7)); mon.setHours(0,0,0,0); let h = '';
+  for (let w = 9; w >= 0; w--) for (let d = 0; d < 5; d++){
+    const dt = new Date(mon); dt.setDate(mon.getDate() - w*7 + d); const key = ymd(dt);
+    if (key > TODAY){ h += '<i class="fut"></i>'; continue; }
+    let held = 0, earned = 0; SUBJECTS.forEach(sub => { const v = (((records[cur]||{})[sub.id])||{})[key]; if (v){ held++; earned += v==='P'||v==='E' ? 1 : v==='L' ? .5 : 0; } });
+    if (!held){ h += `<i title="${key} · no lectures recorded"></i>`; continue; }
+    const r = earned/held; h += `<i class="${r===0?'miss':r<.5?'v1':r<.75?'v2':r<1?'v3':'v4'}" title="${key} · ${Math.round(r*100)}% of ${held} lectures"></i>`;
+  }
+  $('hm').innerHTML = h; [...$('hm').children].forEach((el, i) => { el.style.animationDelay = (250 + i * 16) + 'ms'; });
+  $('week').innerHTML = [1,2,3,4,5].map(d => { const dd = new Date(mon); dd.setDate(mon.getDate()+d-1);
+    return `<div class="wd ${ymd(dd)===TODAY?'today':''}"><h4>${DAYS[d].slice(0,3)} ${dd.getDate()}</h4>${SUBJECTS.filter(s=>s.days.includes(d)).sort((a,b)=>a.time.localeCompare(b.time)).map(s => `<div><b>${s.time}</b>${s.code}</div>`).join('') || '<div>No lectures</div>'}</div>`; }).join('');
+  $('cgrid').innerHTML = subs.map(s => { const tip = s.pct >= 75 ? `You can miss <b>${canMiss(s.total,s.earned)}</b> more lecture${canMiss(s.total,s.earned)===1?'':'s'} and stay at 75%.` : `Attend the next <b>${need(s.total,s.earned)}</b> lectures in a row to reach 75%.`;
+    return `<div class="cc ${s.tier}"><div class="tp"><div><div class="code">${s.code} · ${s.cr} credit hrs</div><div class="nm">${esc(s.name)}</div><div class="muted" style="font-size:12.5px">${esc(s.who)}</div></div><span class="pill">${tierName(s.tier)}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><div class="big tc num"><span data-n="${s.pct.toFixed(1)}" data-d="1">${s.pct.toFixed(1)}</span>%</div>${lastDots(cur, s.id)}</div>
+    <div class="bar"><i style="width:${Math.min(100,s.pct)}%"></i><span class="m75"></span></div>
+    <div class="muted" style="font-size:12px">${s.total} held · ${s.c.P} present · ${s.c.L} late · ${s.c.A} absent · ${s.c.E} excused</div><div class="tip">${tip}</div></div>`; }).join('');
+}
+$('sSel').addEventListener('change', e => { cur = e.target.value; renderStudent(); animateNums($('p-student')); });
+
+/* ---------- shell ---------- */
+const META = {
+  overview: ['Overview', () => `Good ${NOW.getHours()<12?'morning':NOW.getHours()<17?'afternoon':'evening'}, Dr. Malik. Here is how Semester 5 is attending.`],
+  mark:     ['Mark attendance', () => 'Everyone starts as present. Change only the exceptions, then save.'],
+  reports:  ['Course reports', () => 'Class standing in one course, with the students who need a nudge listed first.'],
+  student:  ['Student portal', () => 'What a student sees: overall standing, each course, and what to do next.'],
+};
+let page = 'overview';
+function go(p){
+  page = p; document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-'+p));
+  document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === p ? 'page' : 'false'));
+  $('title').textContent = META[p][0]; $('lede').textContent = META[p][1](); $('title').classList.remove('w'); void $('title').offsetWidth; $('title').classList.add('w');
+  ({ overview: renderOverview, mark: () => { loadDraft(); renderMark(); }, reports: renderReports, student: renderStudent })[p](); animateNums($('p-' + p));
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-mark]'); if (m){ $('mSub').value = m.dataset.mark; $('mDate').value = TODAY; go('mark'); }
+  const s = e.target.closest('[data-student]'); if (s){ cur = s.dataset.student; go('student'); }
+});
+function animateNums(root){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; root.querySelectorAll('[data-n]').forEach(el => { const to = parseFloat(el.dataset.n), d = +el.dataset.d || 0, t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / 1200), e = 1 - Math.pow(1 - k, 3); el.textContent = (to * e).toFixed(d); if (k < 1) requestAnimationFrame(f); })(t0); }); }
+let tt; function toast(m){ const t = $('toast'); t.innerHTML = '<svg class="tk" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.2 3.2L17 9"/></svg><span>' + esc(m) + '</span>'; t.classList.remove('on'); void t.offsetWidth; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2400); }
+(function(){ try { const t = localStorage.getItem('attendra-theme'); if (t) document.documentElement.dataset.theme = t; } catch(e) {}
+  $('themeBtn').addEventListener('click', () => { const c = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); const n = c === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = n; try { localStorage.setItem('attendra-theme', n); } catch(e) {} }); })();
+
+SUBJECTS.forEach(s => { $('mSub').add(new Option(s.code + ' · ' + s.name, s.id)); $('rSub').add(new Option(s.code + ' · ' + s.name, s.id)); });
+STUDENTS.forEach(s => $('sSel').add(new Option(s.roll + ' · ' + s.name, s.id)));
+$('mDate').value = TODAY; $('mDate').max = TODAY;
+{ const t = SUBJECTS.find(s => s.days.includes(NOW.getDay())); if (t) $('mSub').value = t.id; }
+$('today').textContent = longDate(NOW);
+$('wkbar').style.width = (13/16*100) + '%';
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (page === 'overview') $('trend').innerHTML = trendSvg(weeklyAvg()); }, 150); });
+go('overview');
+</script>
+
+</body></html>
